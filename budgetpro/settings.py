@@ -21,6 +21,7 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'admin_adminlte',  # AdminLTE theme must be before django.contrib.admin
     # Built-in Django apps
     'django.contrib.admin',
     'django.contrib.auth',

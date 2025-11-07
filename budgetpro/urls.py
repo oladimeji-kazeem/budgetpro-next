@@ -3,6 +3,9 @@ from django.urls import path, include
 from . import views # Import views from the main project to handle the homepage
 
 urlpatterns = [
+    # AdminLTE URLs must be included before the default admin URLs
+    path('admin/', include('admin_adminlte.urls')),
+
     # Django Admin site
     path('admin/', admin.site.urls),
     
@@ -13,6 +16,10 @@ urlpatterns = [
     # Custom 'users' app URLs (registration) are now under a separate path to avoid conflicts
     path('auth/', include('users.urls')),
 
+    # Include the 'access' app URLs
+    path('access/', include('access.urls')),
+
     # Homepage/Dashboard URL
     path('', views.home_view, name='home'),
+
 ]

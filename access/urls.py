@@ -14,6 +14,9 @@ urlpatterns = [
     path('employee/register/', views.employee_register_view, name='employee_register'),
     path('request/<uuid:request_id>/<str:action>/', views.request_approval_view, name='request_approval'),
 
+    # --- AJAX Endpoint for Dynamic Dropdowns ---
+    path('ajax/load-locations/', views.ajax_load_locations, name='ajax_load_locations'),
+
     # --- SETUP MANAGEMENT (CRUD) ---
     path('setup/', StateListView.as_view(), name='setup_management_index'), # Index page (defaulting to State list)
 

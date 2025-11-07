@@ -55,7 +55,11 @@
                     <a href="{% url 'access:setup_management_index' %}" class="text-gray-700 hover:text-indigo-600 transition duration-150 mr-4 hidden sm:inline">Setup Management</a>
                     {% endif %}
                     <span class="text-gray-700 mr-4 hidden sm:inline">Hello, {{ user.username }}!</span>
-                    <a href="{% url 'logout' %}" class="text-indigo-600 hover:text-indigo-800 transition duration-150">Logout</a>
+                    <!-- Use a form to send a POST request for logout, as required by Django for security -->
+                    <form method="post" action="{% url 'logout' %}" class="inline">
+                        {% csrf_token %}
+                        <button type="submit" class="text-indigo-600 hover:text-indigo-800 transition duration-150 bg-transparent border-none p-0 cursor-pointer">Logout</button>
+                    </form>
                 {% else %}
                     <a href="{% url 'login' %}" class="text-indigo-600 hover:text-indigo-800 transition duration-150 mr-4">Login</a>
                     <a href="{% url 'users:register' %}" class="btn-primary">Register</a>
