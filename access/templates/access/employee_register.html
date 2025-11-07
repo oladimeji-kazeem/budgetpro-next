@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}Employee Access Registration{% endblock %}
+
+{% block content %}
+    <div class="max-w-3xl mx-auto bg-white p-8 shadow-2xl rounded-xl border-t-4 border-indigo-600">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">New Employee Access Request</h2>
+        <p class="text-gray-600 mb-8 text-center">
+            Please fill out the form below to request access to BudgetPro.
+        </p>
+        
+        <!-- Approver Information -->
+        <div class="mb-6 p-4 bg-indigo-50 border border-indigo-300 rounded-lg text-sm">
+            <p class="font-semibold text-indigo-700">Your request will be submitted for approval to:</p>
+            <p class="text-indigo-600 mt-1 flex items-center">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-5m0 0l-5-5m5 5L12 3"></path></svg>
+                <strong class="text-lg">{{ designated_approver.get_full_name|default:designated_approver.username }}</strong> 
+                ({{ designated_approver.email }})
+            </p>
+        </div>
+
+        <form method="POST" id="registrationForm" class="space-y-6">
+            {% csrf_token %}
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- First Name -->
+                <div class="form-group">
+                    <label for="{{ form.first_name.id_for_label }}">First Name</label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+                
+                <!-- Last Name -->
+                <div class="form-group">
+                    <label for="{{ form.last_name.id_for_label }}">Last Name</label>
+                    {{ form.last_name }}
+                    {% for error in form.last_name.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+                
+                <!-- Office Email -->
+                <div class="form-group">
+                    <label for="{{ form.office_email.id_for_label }}">Office Email</label>
+                    {{ form.office_email }}
+                    {% for error in form.office_email.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+                
+                <!-- Phone Number -->
+                <div class="form-group">
+                    <label for="{{ form.phone_number.id_for_label }}">Phone Number</label>
+                    {{ form.phone_number }}
+                    {% for error in form.phone_number.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+                
+                <!-- Department (Dropdown) -->
+                <div class="form-group">
+                    <label for="{{ form.department.id_for_label }}">Department</label>
+                    {{ form.department }}
+                    {% for error in form.department.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+
+                <!-- State (Filtering Dropdown) -->
+                <div class="form-group">
+                    <label for="{{ form.state.id_for_label }}">State (for filtering)</label>
+                    {{ form.state }}
+                    {% for error in form.state.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+                
+                <!-- Location (Dynamic Dropdown) -->
+                <div class="form-group">
+                    <label for="{{ form.location.id_for_label }}">Location</label>
+                    <!-- Django renders the field, but we control the options via JS -->
+                    {{ form.location }} 
+                    {% for error in form.location.errors %}<p class="text-red-500 text-xs italic mt-1">{{ error }}</p>{% endfor %}
+                </div>
+            </div>
+            
+            <button type="submit" class="btn-primary w-full py-3 text-lg font-semibold shadow-md">
+                Submit Access Request
+            </button>
+        </form>
+    </div>
+
+    <!-- JavaScript for Dynamic Dropdown Filtering -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const stateSelect = document.getElementById('id_state');
+            const locationSelect = document.getElementById('id_location');
+            const locationUrl = "{% url 'access:ajax_load_locations' %}";
+
+            // Disable the location field initially
+            locationSelect.disabled = true;
+            locationSelect.innerHTML = '<option value="">--- Select State First ---</option>';
+
+            stateSelect.addEventListener('change', function() {
+                const stateId = this.value;
+
+                if (stateId) {
+                    locationSelect.innerHTML = '<option value="">Loading...</option>';
+                    locationSelect.disabled = true;
+
+                    fetch(`${locationUrl}?state_id=${stateId}`)
+                        .then(response => response.json())
+                        .then(data => {
+                            locationSelect.innerHTML = '';
+                            if (data.locations.length > 0) {
+                                locationSelect.disabled = false;
+                                locationSelect.innerHTML += '<option value="">--- Select a Location ---</option>';
+                                data.locations.forEach(location => {
+                                    const option = new Option(location.name, location.id);
+                                    locationSelect.add(option);
+                                });
+                            } else {
+                                locationSelect.disabled = true;
+                                locationSelect.innerHTML = '<option value="">--- No Locations Found ---</option>';
+                            }
+                        })
+                        .catch(error => {
+                            console.error('Error fetching locations:', error);
+                            locationSelect.disabled = true;
+                            locationSelect.innerHTML = '<option value="">--- Error Loading Locations ---</option>';
+                        });
+                } else {
+                    // If no state is selected, reset location dropdown
+                    locationSelect.disabled = true;
+                    locationSelect.innerHTML = '<option value="">--- Select State First ---</option>';
+                }
+            });
+
+            // Ensure Django form errors are respected on load
+            {% if form.location.value %}
+                // If a value exists (e.g., after form submission failure), attempt to populate
+                const initialSelectedState = stateSelect.value;
+                if (initialSelectedState) {
+                    stateSelect.dispatchEvent(new Event('change'));
+                }
+            {% endif %}
+        });
+    </script>
+{% endblock %}

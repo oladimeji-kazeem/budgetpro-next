@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Signed Out{% endblock %}
+
+{% block content %}
+    <div class="max-w-xl mx-auto text-center py-16 px-8 bg-white shadow-2xl rounded-2xl border-t-8 border-indigo-600">
+        <svg class="mx-auto h-16 w-16 text-indigo-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944c-1.478 0-2.932.331-4.256.972M3.784 6.892L3 7.828v7.072l.784.936a11.95 11.95 0 0016.432 0l.784-.936V7.828l-.784-.936A11.95 11.95 0 0012 2.944a11.95 11.95 0 00-8.216 3.948z" />
+        </svg>
+
+        <h2 class="text-4xl font-extrabold text-gray-800 mt-4 mb-3">
+            You Have Successfully Signed Out
+        </h2>
+        
+        <p class="text-lg text-gray-600 mb-8">
+            Thank you for using BudgetPro. Your data remains secure.
+        </p>
+        
+        <div class="space-y-4">
+            <a href="{% url 'login' %}" class="btn-primary inline-block w-full py-3 text-lg font-semibold shadow-xl hover:shadow-2xl transition duration-300">
+                Log In Again
+            </a>
+            <a href="{% url 'access:employee_register' %}" class="block text-indigo-600 hover:text-indigo-800 transition duration-150 font-medium text-sm">
+                Need to register a new employee?
+            </a>
+        </div>
+    </div>
+{% endblock %}

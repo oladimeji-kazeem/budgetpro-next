@@ -1,0 +1,17 @@
+Subject: ✅ Your BudgetPro Access Request Has Been APPROVED
+
+Hello {{ request_obj.first_name }},
+
+We are pleased to inform you that your BudgetPro access request has been APPROVED by your designated manager, {{ request_obj.approver.username }}.
+
+Details:
+Request ID: {{ request_obj.request_id }}
+Department: {{ request_obj.department.dept_name }}
+Location: {{ request_obj.location.location_name }}
+Date Reviewed: {{ request_obj.date_reviewed }}
+
+You should now have access to the system. Please proceed to the login page to get started:
+http://{{ domain }}{% url 'login' %}
+
+Thank you for your patience.
+The BudgetPro Team

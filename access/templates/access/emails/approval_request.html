@@ -1,0 +1,24 @@
+Subject: ACTION REQUIRED: New Employee Access Request for {{ request_obj.first_name }} {{ request_obj.last_name }}
+
+Hello {{ approver_name }},
+
+A new employee access request has been submitted to BudgetPro and requires your immediate attention.
+
+Requester: {{ request_obj.first_name }} {{ request_obj.last_name }}
+Email: {{ request_obj.office_email }}
+Department: {{ request_obj.department.dept_name }}
+Location: {{ request_obj.location.location_name }}
+Date Submitted: {{ request_obj.date_submitted }}
+
+ACTION LINKS (Click one to proceed):
+
+To APPROVE this request:
+{{ domain }}{{ request_obj.get_approval_url 'approve' }}
+
+To DECLINE this request (you will be prompted for a reason):
+{{ domain }}{{ request_obj.get_approval_url 'decline' }}
+
+Please review the details and take the necessary action promptly.
+
+Thank you,
+The BudgetPro Access Management System

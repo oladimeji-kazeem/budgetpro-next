@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Confirm Delete{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-red-50 p-8 shadow-xl rounded-xl border border-red-300">
+    <h2 class="text-3xl font-bold text-red-700 mb-4 text-center">Confirm Deletion</h2>
+    
+    <p class="text-gray-700 text-center mb-6">
+        Are you sure you want to delete the following item? 
+        <br><strong class="text-red-600">{{ object }}</strong>
+    </p>
+
+    {% if object.location_set.exists %}
+        <div class="p-3 bg-red-100 border border-red-400 rounded-lg mb-6">
+            <p class="font-semibold text-red-700">Warning:</p>
+            <p class="text-sm text-red-700">Deleting this item may break relationships (e.g., if Locations depend on this State).</p>
+        </div>
+    {% endif %}
+
+    <form method="POST" class="space-y-4">
+        {% csrf_token %}
+        <button type="submit" class="w-full py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg shadow-md transition">
+            Yes, Delete
+        </button>
+        <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="w-full block py-2 text-center bg-gray-200 text-gray-700 font-semibold rounded-lg shadow-md hover:bg-gray-300 transition">
+            No, Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}

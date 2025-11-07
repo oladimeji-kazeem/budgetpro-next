@@ -1,0 +1,16 @@
+Subject: ❌ Update: Your BudgetPro Access Request Has Been DECLINED
+
+Hello {{ request_obj.first_name }},
+
+We regret to inform you that your BudgetPro access request has been DECLINED by your designated manager, {{ request_obj.approver.username }}.
+
+Details:
+Request ID: {{ request_obj.request_id }}
+Date Reviewed: {{ request_obj.date_reviewed }}
+
+Reason for Decline:
+{{ decline_reason }}
+
+Please reach out to your manager or HR department for further steps regarding your access request.
+
+The BudgetPro Team
